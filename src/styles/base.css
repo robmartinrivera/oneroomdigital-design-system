@@ -1,0 +1,74 @@
+/**
+ * @ord/ds — base resets + canonical component utilities.
+ *
+ * Import order in a consuming app's main.jsx:
+ *   import '@ord/ds/styles/tokens.css';
+ *   import '@ord/ds/styles/base.css';
+ *   import '@ord/ds/styles/animations.css';
+ *   import './index.css';   // app's @tailwind directives + per-tool --accent override
+ *
+ * This file uses @layer so it slots into the consuming app's Tailwind layers.
+ * It does NOT emit `@tailwind base/components/utilities` itself — the app's
+ * index.css owns those directives.
+ */
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* One canonical focus ring across the whole estate. */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* The single canonical glass surface — replaces 3 divergent copies.
+     Refined: blur(16px) saturate(140%) + an inset top-highlight. */
+  .glass-card {
+    background-image: linear-gradient(
+      180deg,
+      hsl(var(--surface) / 0.72),
+      hsl(var(--card) / 0.6)
+    );
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid hsl(var(--border) / 0.8);
+    border-radius: var(--radius);
+    box-shadow:
+      inset 0 1px 0 0 hsl(0 0% 100% / 0.05),
+      0 8px 30px -12px hsl(224 32% 2% / 0.6);
+  }
+
+  /* The "door" gradient — reads primary (the room) -> --gradient-end (the door).
+     Each site overrides --gradient-end, so this wears every door with no edits. */
+  .gradient-accent {
+    background-image: linear-gradient(
+      110deg,
+      hsl(var(--primary)),
+      hsl(var(--gradient-end))
+    );
+  }
+
+  .gradient-text {
+    background-image: linear-gradient(
+      110deg,
+      hsl(var(--primary)),
+      hsl(var(--gradient-end))
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+}

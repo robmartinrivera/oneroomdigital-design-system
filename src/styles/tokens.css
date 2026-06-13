@@ -1,0 +1,92 @@
+/**
+ * @ord/ds — Refined Midnight tokens.
+ * Canonical HSL CSS-variable tokens. Dark-only: :root and .dark are identical.
+ *
+ * Fonts ship for free here (Inter 400–900 + JetBrains Mono 400–600). Consumers
+ * who self-host fonts can override these @import lines, but by default they get
+ * the brand fonts with zero extra wiring.
+ *
+ * The "door" mechanism: each consuming site overrides --accent and
+ * --gradient-end in its own index.css AFTER importing this file. The package
+ * default accent is teal (home). --ring (violet) stays put — it's the "room".
+ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --background: 224 32% 6%;
+  --surface: 223 28% 9%;
+  --foreground: 225 30% 96%;
+  --card: 223 28% 9%;
+  --card-foreground: 225 30% 96%;
+  --popover: 223 30% 8%;
+  --popover-foreground: 225 30% 96%;
+  --muted: 223 20% 13%;
+  --muted-foreground: 222 14% 62%;
+  --secondary: 223 20% 14%;
+  --secondary-foreground: 222 16% 78%;
+  --border: 223 18% 17%;
+  --input: 223 18% 17%;
+  --primary: 252 88% 67%;
+  --primary-foreground: 0 0% 100%;
+  --ring: 252 88% 67%;
+  /* DOOR — overridden per app; package default = teal (home). */
+  --accent: 178 78% 46%;
+  --accent-foreground: 0 0% 100%;
+  --gradient-end: 178 78% 46%;
+  --destructive: 0 78% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --success: 152 64% 46%;
+  --success-foreground: 0 0% 100%;
+  --warning: 38 92% 56%;
+  --warning-foreground: 224 32% 6%;
+  --info: 210 90% 62%;
+  --info-foreground: 0 0% 100%;
+  --chart-1: 252 88% 67%;
+  --chart-2: 178 78% 46%;
+  --chart-3: 195 90% 55%;
+  --chart-4: 38 92% 56%;
+  --chart-5: 340 80% 62%;
+  --radius: 0.875rem;
+  --font-heading: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.dark {
+  --background: 224 32% 6%;
+  --surface: 223 28% 9%;
+  --foreground: 225 30% 96%;
+  --card: 223 28% 9%;
+  --card-foreground: 225 30% 96%;
+  --popover: 223 30% 8%;
+  --popover-foreground: 225 30% 96%;
+  --muted: 223 20% 13%;
+  --muted-foreground: 222 14% 62%;
+  --secondary: 223 20% 14%;
+  --secondary-foreground: 222 16% 78%;
+  --border: 223 18% 17%;
+  --input: 223 18% 17%;
+  --primary: 252 88% 67%;
+  --primary-foreground: 0 0% 100%;
+  --ring: 252 88% 67%;
+  --accent: 178 78% 46%;
+  --accent-foreground: 0 0% 100%;
+  --gradient-end: 178 78% 46%;
+  --destructive: 0 78% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --success: 152 64% 46%;
+  --success-foreground: 0 0% 100%;
+  --warning: 38 92% 56%;
+  --warning-foreground: 224 32% 6%;
+  --info: 210 90% 62%;
+  --info-foreground: 0 0% 100%;
+  --chart-1: 252 88% 67%;
+  --chart-2: 178 78% 46%;
+  --chart-3: 195 90% 55%;
+  --chart-4: 38 92% 56%;
+  --chart-5: 340 80% 62%;
+  --radius: 0.875rem;
+  --font-heading: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}

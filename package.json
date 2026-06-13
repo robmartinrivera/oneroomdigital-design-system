@@ -1,0 +1,40 @@
+{
+  "name": "@ord/ds",
+  "version": "0.1.0",
+  "description": "One Room Digital shared design system — Refined Midnight",
+  "type": "module",
+  "license": "UNLICENSED",
+  "private": false,
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "src",
+    "tailwind-preset.cjs",
+    "README.md"
+  ],
+  "exports": {
+    ".": "./src/index.js",
+    "./tailwind-preset": "./tailwind-preset.cjs",
+    "./styles/tokens.css": "./src/styles/tokens.css",
+    "./styles/base.css": "./src/styles/base.css",
+    "./styles/animations.css": "./src/styles/animations.css",
+    "./lib/cn": "./src/lib/cn.js",
+    "./lib/motion": "./src/lib/motion.js",
+    "./brand/assets/favicon.svg": "./src/brand/assets/favicon.svg",
+    "./brand/assets/og-template": "./src/brand/assets/og-template.jsx"
+  },
+  "peerDependencies": {
+    "@radix-ui/react-slot": ">=1.0.0",
+    "class-variance-authority": ">=0.7.0",
+    "clsx": ">=2.0.0",
+    "framer-motion": ">=11.0.0",
+    "lucide-react": ">=0.300.0",
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0",
+    "tailwind-merge": ">=2.0.0"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
