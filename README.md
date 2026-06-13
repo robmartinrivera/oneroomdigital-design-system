@@ -66,15 +66,28 @@ export default defineConfig({
 
 ### 2. Tailwind must scan the package
 
-Add the preset. It **self-registers** the package's `src/**` content path, so DS
-classes (`.glass-card`, `.gradient-accent`, …) are never tree-shaken away. Keep
-your **local** content glob too (Tailwind merges `content` arrays):
+Add the preset for the theme (colors, radius, fonts, keyframes). Then — this is
+**mandatory** — add a **relative `./node_modules/@ord/ds/...` glob** to your own
+`content` array so Tailwind generates the DS classes.
+
+> **Why the relative glob is required (verified in Phase 0):** Tailwind v3
+> **silently ignores absolute `node_modules` paths** in `content`, including the
+> path the preset self-registers via `path.join(__dirname, …)`. A **relative**
+> `./node_modules/...` glob in the *app's* config bypasses that ignore. Without
+> it, every DS-only class (`tracking-wider`, `tabular-nums`, the score/finding
+> styles, etc.) gets tree-shaken to nothing and DS components render unstyled.
+> The preset's self-registered path still helps in workspace/symlink setups, but
+> for a `github:` install you **must** add the relative glob below.
 
 ```js
 // tailwind.config.js  (CommonJS)
 module.exports = {
   presets: [require('@ord/ds/tailwind-preset')],
-  content: ['./index.html', './src/**/*.{js,jsx}'],
+  content: [
+    './index.html',
+    './src/**/*.{ts,tsx,js,jsx}',
+    './node_modules/@ord/ds/src/**/*.{js,jsx}', // REQUIRED — relative, not absolute
+  ],
 };
 ```
 
@@ -83,9 +96,16 @@ module.exports = {
 import ordPreset from '@ord/ds/tailwind-preset';
 export default {
   presets: [ordPreset],
-  content: ['./index.html', './src/**/*.{js,jsx}'],
+  content: [
+    './index.html',
+    './src/**/*.{js,jsx}',
+    './node_modules/@ord/ds/src/**/*.{js,jsx}', // REQUIRED — relative, not absolute
+  ],
 };
 ```
+
+After building, confirm a DS-only class made it into the bundle:
+`grep tracking-wider dist/assets/*.css` should hit.
 
 ### 3. Import the package CSS before your app CSS
 

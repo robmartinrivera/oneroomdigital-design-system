@@ -3,11 +3,17 @@
  *
  * Usage in a consuming app's tailwind.config.js:
  *   presets: [require('@ord/ds/tailwind-preset')],
- *   content: ['./index.html', './src/**\/*.{js,jsx}'],  // keep your LOCAL glob too
+ *   content: [
+ *     './index.html',
+ *     './src/**\/*.{js,jsx}',
+ *     './node_modules/@ord/ds/src/**\/*.{js,jsx}',  // REQUIRED for github: installs
+ *   ],
  *
- * This preset SELF-REGISTERS the package's own source path in `content`, so a
- * consuming app cannot forget to scan the design-system files. Tailwind merges
- * `content` arrays across presets, so the app's local glob is additive.
+ * This preset self-registers the package's own ABSOLUTE source path in
+ * `content`. That works for workspace/symlink setups, BUT Tailwind v3 silently
+ * ignores absolute node_modules paths — so for a `github:` install the consuming
+ * app MUST also add the RELATIVE `./node_modules/@ord/ds/src/...` glob shown
+ * above, or every DS-only class is tree-shaken away. (Verified in Phase 0.)
  */
 const path = require('path');
 
